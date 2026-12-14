@@ -45,8 +45,10 @@ cmake --build build
 | --- | --- |
 | `w` | Move forward |
 | `s` | Move backward |
-| `a` | Rotate left |
-| `d` | Rotate right |
+| `a` | Strafe left |
+| `d` | Strafe right |
+| `j` | Rotate left |
+| `k` | Rotate right |
 | `q` | Quit |
 
 ## Project Structure

@@ -34,10 +34,32 @@ void updatePlayerPosition(Player &player, const Map &map, char key) {
     }
     break;
   }
-  case 'a':
+  case 'a': {
+    float newX = player.x + std::sin(player.a) * player.moveSpeed;
+    float newY = player.y - std::cos(player.a) * player.moveSpeed;
+    if (isWalkable(map, newX, player.y)) {
+      player.x = newX;
+    }
+    if (isWalkable(map, player.x, newY)) {
+      player.y = newY;
+    }
+    break;
+  }
+  case 'd': {
+    float newX = player.x - std::sin(player.a) * player.moveSpeed;
+    float newY = player.y + std::cos(player.a) * player.moveSpeed;
+    if (isWalkable(map, newX, player.y)) {
+      player.x = newX;
+    }
+    if (isWalkable(map, player.x, newY)) {
+      player.y = newY;
+    }
+    break;
+  }
+  case 'j':
     player.a -= player.rotSpeed;
     break;
-  case 'd':
+  case 'k':
     player.a += player.rotSpeed;
     break;
   }
