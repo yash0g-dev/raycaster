@@ -1,0 +1,42 @@
+#include "../include/game.hpp"
+#include "../include/input.hpp"
+#include "../include/renderer.hpp"
+#include "../include/terminal.hpp"
+#include <unistd.h> // for usleep()
+
+void gameLoop(Game &game, Screen &screen) {
+  while (game.running) {
+    char key;
+    if (input::pollKey(key, 0)) {
+      if (key == 'q') {
+        game.running = false;
+        continue;
+      }
+      updatePlayerPosition(game.player, game.map, key);
+    }
+    calculateScreen(screen, game);
+    paintScreen(screen);
+    usleep(10000);
+  }
+}
+
+int main() {
+  Game game;
+  Screen screen;
+  int width, height;
+  if (!terminal::terminalSize(width, height)) {
+    width = 80;
+    height = 24;
+  }
+  screen.resize(width, height);
+
+  terminal::clearScreen();
+  input::init();
+
+  gameLoop(game, screen);
+
+  input::cleanup();
+  terminal::showCursor();
+
+  return 0;
+}

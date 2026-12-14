@@ -1,0 +1,9 @@
+build/
+game
+raycaster
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile.cmake
+*.o
+*.d
