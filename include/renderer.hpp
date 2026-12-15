@@ -7,14 +7,13 @@
 
 struct Cell {
   char ascii;
-  int color;
+  int color = 255;
 };
 
 struct Screen {
   int width;
   int height;
   int size;
-  float FOV = 75.0f * (M_PI / 180.0f); // field of view
   std::vector<Cell> buffer;
   std::string output;
   Screen() : width(80), height(24), size(width * height), buffer(size) {}
@@ -29,3 +28,5 @@ struct Screen {
 void calculateScreen(Screen &screen, const Game &game);
 
 void paintScreen(Screen &screen);
+
+void calcFullMap(Screen &screen, const Game &game);

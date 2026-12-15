@@ -11,8 +11,11 @@ void gameLoop(Game &game, Screen &screen) {
       if (key == 'q') {
         game.running = false;
         continue;
+      } else if (key == 'm' || key == 'M') {
+        game.showFullMap = !game.showFullMap;
+      } else {
+        updatePlayerPosition(game.player, game.map, key);
       }
-      updatePlayerPosition(game.player, game.map, key);
     }
     calculateScreen(screen, game);
     paintScreen(screen);
