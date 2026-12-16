@@ -2,6 +2,16 @@
 
 A terminal-based 3D raycaster written in C++17 using Digital Differential Analysis (DDA) and ANSI 256-color grayscale + ASCII shading.
 
+## Screenshots
+
+| 3D View & Minimap | Corner Shading & Minimap |
+| :---: | :---: |
+| ![3D view with minimap](assets/gameplay.png) | ![Corner shading and minimap](assets/gameplay2.png) |
+
+| Full-Screen Map (`m`) |
+| :---: |
+| ![Full-screen map overlay](assets/fullmap.png) |
+
 ## Features
 
 - DDA grid raycasting with perpendicular distance fisheye correction
