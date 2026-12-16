@@ -5,10 +5,13 @@ A terminal-based 3D raycaster written in C++17 using Digital Differential Analys
 ## Features
 
 - DDA grid raycasting with perpendicular distance fisheye correction
-- ASCII character and 256-color grayscale distance shading for walls, boundaries, and floors
+- ASCII character and ANSI 256-color grayscale distance shading for walls, boundaries, and floors
 - Directional wall shading based on surface normals
+- Top-right minimap and full-screen map overlay highlighting the player (`@`) and field-of-view cone
+- Axis-separated wall collision for smooth sliding movement with strafing
 - Non-blocking raw terminal input via `termios` and `poll`
-- Auto-detected terminal dimensions (falls back to `80x24`)
+- Auto-detected terminal dimensions (falls back to `80x24`) with live `SIGWINCH` resize handling
+- Single-write buffered frame rendering to minimize flicker
 
 ## Requirements
 
@@ -49,6 +52,7 @@ cmake --build build
 | `d` | Strafe right |
 | `j` | Rotate left |
 | `k` | Rotate right |
+| `m` / `M` | Toggle full-screen map |
 | `q` | Quit |
 
 ## Project Structure
