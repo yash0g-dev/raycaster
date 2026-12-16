@@ -12,7 +12,9 @@ inline constexpr std::string_view GRAY = "\033[38;5;";
 }; // namespace console_codes
 
 namespace terminal {
+void init();
 bool terminalSize(int &width, int &height);
+bool pollResize(int &width, int &height);
 void clearScreen();
 void hideCursor();
 void showCursor();
