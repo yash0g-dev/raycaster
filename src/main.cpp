@@ -4,19 +4,22 @@
 #include "../include/terminal.hpp"
 #include <unistd.h> // for usleep()
 
+void handleUserInput(Game &game) {
+  char key;
+  if (input::pollKey(key, 0)) {
+    if (key == 'q') {
+      game.running = false;
+    } else if (key == 'm' || key == 'M') {
+      game.showFullMap = !game.showFullMap;
+    } else {
+      updatePlayerPosition(game.player, game.map, key);
+    }
+  }
+}
+
 void gameLoop(Game &game, Screen &screen) {
   while (game.running) {
-    char key;
-    if (input::pollKey(key, 0)) {
-      if (key == 'q') {
-        game.running = false;
-        continue;
-      } else if (key == 'm' || key == 'M') {
-        game.showFullMap = !game.showFullMap;
-      } else {
-        updatePlayerPosition(game.player, game.map, key);
-      }
-    }
+    handleUserInput(game);
     calculateScreen(screen, game);
     paintScreen(screen);
     usleep(10000);
